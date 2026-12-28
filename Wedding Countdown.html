@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save the Date — February 15, 2027</title>
+
+  <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- =====================================================================
+       CUSTOMIZE COLORS & FONTS HERE
+       ===================================================================== -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',    // Warm ivory background
+            maroon: '#6B1D2A',   // Deep maroon/burgundy accent
+            gold: '#C5A059',     // Muted antique gold highlight
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle background pattern & smooth transitions */
+    body {
+      background-color: #FDFBF7;
+      background-image: radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #6B1D2A;
+    }
+
+    /* Elegant double-frame decorative border */
+    .ornate-card {
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      box-shadow: 0 10px 30px -10px rgba(107, 29, 42, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ornate-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -10px rgba(107, 29, 42, 0.14);
+    }
+
+    /* Prevent layout jitter when seconds tick */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8 font-sans antialiased">
+
+  <!-- Main Container -->
+  <main class="w-full max-w-4xl mx-auto">
+    <div class="relative bg-ivory/95 backdrop-blur-sm border border-gold/40 rounded-3xl px-6 py-12 sm:px-12 sm:py-16 shadow-xl text-center">
+
+      <!-- Inner decorative hairline border -->
+      <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-2xl border border-gold/25"></div>
+
+      <!-- Top Minimal Label -->
+      <p class="font-sans text-xs sm:text-sm uppercase tracking-[0.28em] text-gold font-medium mb-4">
+        Save the Date
+      </p>
+
+      <!-- Main Title -->
+      <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold text-maroon leading-tight mb-4">
+        Counting Down to Our Big Day
+      </h1>
+
+      <!-- =================================================================
+           CUSTOMIZE NAMES HERE
+           Replace "Together Forever" with your names (e.g., "Ananya & Rohan")
+           ================================================================= -->
+      <p id="couple-names" class="font-serif italic text-xl sm:text-2xl text-maroon/80 mb-6">
+        Together Forever
+      </p>
+
+      <!-- Ornamental Divider -->
+      <div class="flex items-center justify-center gap-3 mb-6" aria-hidden="true">
+        <span class="h-px w-12 sm:w-20 bg-gold/60"></span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="h-px w-12 sm:w-20 bg-gold/60"></span>
+      </div>
+
+      <!-- Prominent Wedding Date -->
+      <p class="font-serif text-2xl sm:text-3xl font-medium tracking-wide text-maroon mb-10 sm:mb-12">
+        February 15, 2027
+      </p>
+
+      <!-- Countdown Grid (4 Cards) -->
+      <section
+        id="countdown-grid"
+        aria-label="Wedding Countdown Timer"
+        class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto"
+      >
+        <!-- Days Card -->
+        <div class="ornate-card bg-white rounded-2xl py-6 px-3 sm:py-8 sm:px-4 flex flex-col items-center justify-center">
+          <span id="days" class="tabular-nums font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-maroon leading-none mb-2">
+            00
+          </span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold font-medium">
+            Days
+          </span>
+        </div>
+
+        <!-- Hours Card -->
+        <div class="ornate-card bg-white rounded-2xl py-6 px-3 sm:py-8 sm:px-4 flex flex-col items-center justify-center">
+          <span id="hours" class="tabular-nums font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-maroon leading-none mb-2">
+            00
+          </span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold font-medium">
+            Hours
+          </span>
+        </div>
+
+        <!-- Minutes Card -->
+        <div class="ornate-card bg-white rounded-2xl py-6 px-3 sm:py-8 sm:px-4 flex flex-col items-center justify-center">
+          <span id="minutes" class="tabular-nums font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-maroon leading-none mb-2">
+            00
+          </span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold font-medium">
+            Minutes
+          </span>
+        </div>
+
+        <!-- Seconds Card -->
+        <div class="ornate-card bg-white rounded-2xl py-6 px-3 sm:py-8 sm:px-4 flex flex-col items-center justify-center">
+          <span id="seconds" class="tabular-nums font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-maroon leading-none mb-2">
+            00
+          </span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold font-medium">
+            Seconds
+          </span>
+        </div>
+      </section>
+
+      <!-- Celebratory Message (Hidden until target date is reached) -->
+      <section
+        id="celebration-message"
+        class="hidden max-w-2xl mx-auto py-8 px-6 rounded-2xl bg-white border border-gold/40 shadow-md"
+      >
+        <p class="text-gold text-2xl mb-3" aria-hidden="true">✦</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-maroon mb-2">
+          Happily Married! Today is the Big Day!
+        </h2>
+        <p class="font-sans text-sm sm:text-base text-maroon/75">
+          Thank you for celebrating this special moment with us.
+        </p>
+      </section>
+
+      <!-- Subtle Footer Note -->
+      <footer class="mt-10 sm:mt-12 text-xs text-maroon/55 tracking-wider">
+        IST (Indian Standard Time)
+      </footer>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       COUNTDOWN LOGIC
+       ===================================================================== -->
+  <script>
+    // TARGET_DATE: February 15, 2027 at 00:00:00 IST
+    const TARGET_DATE = new Date('2027-02-15T00:00:00+05:30').getTime();
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const countdownGrid = document.getElementById('countdown-grid');
+    const celebrationMessage = document.getElementById('celebration-message');
+
+    // Pad numbers with a leading zero (e.g., 5 -> "05")
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = TARGET_DATE - now;
+
+      // If the wedding date has arrived or passed
+      if (distance <= 0) {
+        countdownGrid.classList.add('hidden');
+        celebrationMessage.classList.remove('hidden');
+        clearInterval(timerInterval);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = days;
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    // Run immediately on load, then update every second
+    updateCountdown();
+    const timerInterval = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
