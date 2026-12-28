@@ -1896,13 +1896,13 @@
       </div>
 
       <div class="side-btn-group">
-        <button class="side-btn" onclick="selectSide('groom')">
-          <span data-i18n="groomSide">Groom's Side</span>
-          <span class="sub" data-i18n="groomRoute">Bihar &rarr; Newai &rarr;</span>
+        <button class="side-btn" onclick="selectSide('baarat')">
+          <span data-i18n="baaratSide">Baraat Journey</span>
+          <span class="sub" data-i18n="baaratRoute">Bihar &rarr; Newai &rarr;</span>
         </button>
-        <button class="side-btn" onclick="selectSide('bride')">
-          <span data-i18n="brideSide">Bride's Side</span>
-          <span class="sub" data-i18n="brideRoute">Baraana Sahib &rarr;</span>
+        <button class="side-btn" onclick="selectSide('functions')">
+          <span data-i18n="functionsSide">Functions</span>
+          <span class="sub" data-i18n="functionsRoute">Baraana Sahib &rarr; ceremonies</span>
         </button>
       </div>
     </div>
@@ -1911,8 +1911,8 @@
   <!-- Top Bar inside Timeline -->
   <header class="top-bar" id="top-bar" style="display: none;">
     <div class="pill-toggle">
-      <button id="toggle-groom" onclick="switchSide('groom')" data-i18n="groomSide">Groom's Side</button>
-      <button id="toggle-bride" onclick="switchSide('bride')" data-i18n="brideSide">Bride's Side</button>
+      <button id="toggle-baarat" onclick="switchSide('baarat')" data-i18n="baaratSide">Baraat Journey</button>
+      <button id="toggle-functions" onclick="switchSide('functions')" data-i18n="functionsSide">Functions</button>
     </div>
     <div class="step-badge" id="step-badge">1 / 12</div>
   </header>
@@ -1973,9 +1973,11 @@
     const UI = {
       en: {
         invited: 'You Are Invited', envDate: '15 February 2027', tapSeal: 'Tap the seal to open',
-        chooserEyebrow: 'With Blessings & Love', chooserSub: '15 February 2027 • Choose your side to begin the journey',
-        groomSide: "Groom's Side", brideSide: "Bride's Side", groomRoute: 'Bihar → Newai →', brideRoute: 'Baraana Sahib →',
-        groomJourney: "Groom's Side Journey", brideJourney: "Bride's Side Journey", heroDate: '15 February 2027 • Newai',
+        chooserEyebrow: 'With Blessings & Love', chooserSub: '15 February 2027 • Baraat Journey or Functions',
+        baaratSide: 'Baraat Journey', functionsSide: 'Functions',
+        baaratRoute: 'Bihar → Newai →', functionsRoute: 'Baraana Sahib → ceremonies',
+        baaratJourney: 'Baraat Journey', functionsJourney: 'Wedding Functions',
+        heroDate: '15 February 2027 • Newai',
         days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', hrs: 'Hrs', min: 'Min', sec: 'Sec',
         swipeUp: 'Swipe up', next: 'Next', celebrate: 'The wedding day is here!', withLove: 'With Love • Juhi & Himanshu',
         sendBlessings: '✨ Send Blessings & Flowers', bihar: 'Bihar', blessings: 'Blessings',
@@ -1991,9 +1993,11 @@
       },
       hi: {
         invited: 'आप सादर आमंत्रित हैं', envDate: '15 फ़रवरी 2027', tapSeal: 'खोलने के लिए मोहर पर टैप करें',
-        chooserEyebrow: 'आशीर्वाद और प्रेम सहित', chooserSub: '15 फ़रवरी 2027 • यात्रा शुरू करने के लिए अपना पक्ष चुनें',
-        groomSide: 'वर पक्ष', brideSide: 'वधू पक्ष', groomRoute: 'बिहार → नवई →', brideRoute: 'बाराना साहिब →',
-        groomJourney: 'वर पक्ष की यात्रा', brideJourney: 'वधू पक्ष की यात्रा', heroDate: '15 फ़रवरी 2027 • नवई',
+        chooserEyebrow: 'आशीर्वाद और प्रेम सहित', chooserSub: '15 फ़रवरी 2027 • बारात यात्रा या समारोह',
+        baaratSide: 'बारात यात्रा', functionsSide: 'समारोह',
+        baaratRoute: 'बिहार → नवई →', functionsRoute: 'बाराना साहिब → समारोह',
+        baaratJourney: 'बारात यात्रा', functionsJourney: 'विवाह समारोह',
+        heroDate: '15 फ़रवरी 2027 • नवई',
         days: 'दिन', hours: 'घंटे', minutes: 'मिनट', seconds: 'सेकंड', hrs: 'घं.', min: 'मि.', sec: 'से.',
         swipeUp: 'ऊपर खींचें', next: 'आगे', celebrate: 'विवाह का दिन आ गया है!', withLove: 'प्रेम सहित • जुही और हिमांशु',
         sendBlessings: '✨ आशीर्वाद और फूल भेजें', bihar: 'बिहार', blessings: 'आशीर्वाद',
@@ -2033,7 +2037,7 @@
         const y = scroller ? scroller.scrollTop : 0;
         buildSlides(currentSide, true);
         if (scroller) scroller.scrollTop = y;
-        JourneyScrollEngine.rebind(currentSide);
+        JourneyScrollEngine.rebind(journeyPathMode(currentSide));
       }
     }
 
@@ -2900,7 +2904,11 @@
       }
     ];
 
-    let currentSide = 'groom';
+    let currentSide = 'baarat';
+
+    function journeyPathMode(side) {
+      return side === 'baarat' ? 'groom' : 'bride';
+    }
     let observer = null;
     let prevValues = {};
 
@@ -3124,9 +3132,11 @@
       const scroller = document.getElementById('timeline-scroller');
       const world = document.getElementById('journey-world');
       const dotsNav = document.getElementById('progress-dots');
-      const events = (side === 'groom' ? groomJourney : brideJourney).concat(sharedEvents);
+      const events = side === 'baarat'
+        ? groomJourney
+        : brideJourney.concat(sharedEvents);
       const totalSlides = events.length + 1;
-      const journeyEyebrow = side === 'groom' ? L('groomJourney') : L('brideJourney');
+      const journeyEyebrow = side === 'baarat' ? L('baaratJourney') : L('functionsJourney');
       const heroTitleHtml = wrapTitleLines('Juhi &amp; Himanshu', true);
 
       let html = `
@@ -3169,7 +3179,7 @@
         const nextEv = events[idx + 1];
         const nextHint = nextEv ? evField(nextEv, 'title') : '';
         const transitionAttr = ev.transition ? ` data-transition="${ev.transition}"` : '';
-        const routeHtml = (side === 'groom' && typeof ev.routeStep === 'number') ? `
+        const routeHtml = (side === 'baarat' && typeof ev.routeStep === 'number') ? `
           <div class="route-tracker">
             <span class="route-label">${L('bihar')}</span>
             <div class="route-line">
@@ -3240,8 +3250,8 @@
         });
       });
 
-      document.getElementById('toggle-groom').classList.toggle('active', side === 'groom');
-      document.getElementById('toggle-bride').classList.toggle('active', side === 'bride');
+      document.getElementById('toggle-baarat').classList.toggle('active', side === 'baarat');
+      document.getElementById('toggle-functions').classList.toggle('active', side === 'functions');
       document.getElementById('step-badge').textContent = `1 / ${totalSlides}`;
 
       if (observer) observer.disconnect();
@@ -3269,8 +3279,8 @@
       renderBlessings();
       prevValues = {};
       updateCountdowns();
-      JourneyScrollEngine.setMode(side);
-      JourneyScrollEngine.rebind(side);
+      JourneyScrollEngine.setMode(journeyPathMode(side));
+      JourneyScrollEngine.rebind(journeyPathMode(side));
     }
 
     function resetParchmentReveal() {
@@ -3335,7 +3345,7 @@
       document.getElementById('progress-dots').style.display = 'flex';
       document.getElementById('journey-spine').classList.add('visible');
       document.getElementById('journey-quick-bar').classList.add('visible');
-      JourneyScrollEngine.start(side);
+      JourneyScrollEngine.start(journeyPathMode(side));
       updateHomeButton();
       burstPetals(42, false);
     }
@@ -3343,7 +3353,7 @@
     function switchSide(side) {
       if (side === currentSide) return;
       buildSlides(side);
-      JourneyScrollEngine.setMode(side);
+      JourneyScrollEngine.setMode(journeyPathMode(side));
       burstPetals(24, false);
     }
 
