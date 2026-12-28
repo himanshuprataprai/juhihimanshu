@@ -4,9 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Juhi &amp; Himanshu | Wedding Countdown</title>
+  <meta name="description" content="Join Juhi &amp; Himanshu for their wedding celebration — 15 February 2027, Newai." />
+  <!-- Set og:url to your hosted page URL when deployed -->
+  <meta property="og:title" content="Juhi &amp; Himanshu | Wedding Invitation" />
+  <meta property="og:description" content="15 February 2027 · Newai — open your invitation and walk through the journey." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="journey_starts.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Juhi &amp; Himanshu | Wedding Invitation" />
+  <meta name="twitter:description" content="15 February 2027 · Newai" />
+  <meta name="twitter:image" content="journey_starts.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ivory: #FFFCF5;
@@ -479,12 +489,11 @@
       box-shadow: 0 0 8px rgba(232, 210, 138, 0.8);
     }
 
-    /* Full-Screen Scroll Snap Container (Pure Spiritual SVG Themes) */
+    /* Continuous journey scroll (no hard page-flip snap) */
     #timeline-scroller {
       width: 100%;
       height: 100dvh;
       overflow-y: scroll;
-      scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       background: var(--sea-deep);
@@ -492,19 +501,106 @@
     }
     #timeline-scroller::-webkit-scrollbar { display: none; }
 
+    #journey-spine {
+      position: fixed;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: min(58vh, 420px);
+      z-index: 44;
+      display: none;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(232, 210, 138, 0.18);
+    }
+    #journey-spine.visible { display: block; }
+    #journey-spine-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      border-radius: 99px;
+      transition: height 0.12s linear;
+    }
+
+    .journey-bridge {
+      position: relative;
+      height: 22vh;
+      min-height: 120px;
+      max-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .journey-bridge-path {
+      width: 2px;
+      height: 70%;
+      background: linear-gradient(180deg, transparent, rgba(232, 210, 138, 0.55), transparent);
+      border-radius: 99px;
+      position: relative;
+    }
+    .journey-bridge-path::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 12px rgba(232, 210, 138, 0.75);
+    }
+
+    .lang-toggle {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 62;
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 3px;
+      background: rgba(255, 252, 245, 0.92);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      box-shadow: 0 6px 18px rgba(59, 40, 32, 0.12);
+      backdrop-filter: blur(8px);
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--gold-light);
+      color: var(--sea-deep);
+    }
+    html[lang="hi"] body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    html[lang="hi"] .slide-title,
+    html[lang="hi"] .chooser-title,
+    html[lang="hi"] .env-label {
+      font-family: 'Noto Sans Devanagari', 'Cormorant Garamond', serif;
+    }
+
     .slide {
       position: relative;
       width: 100%;
-      height: 100dvh;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
+      min-height: 128dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
-      padding: 78px 30px 76px;
-      overflow: hidden;
+      padding: 10vh 30px 14vh;
+      overflow: visible;
     }
 
     /* Soothing Spiritual Gradients per Theme */
@@ -535,7 +631,8 @@
 
     /* Animated Centerpiece SVG Illustration */
     .slide-art {
-      position: relative;
+      position: sticky;
+      top: 16vh;
       width: 170px;
       height: 170px;
       margin: 0 auto 22px;
@@ -545,6 +642,7 @@
       opacity: 0;
       transform: scale(0.88);
       transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
     }
     .slide.in-view .slide-art {
       opacity: 1;
@@ -752,10 +850,191 @@
       background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
       margin: 12px auto;
     }
+
+    #share-invite {
+      position: fixed;
+      right: 16px;
+      bottom: 74px;
+      z-index: 60;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      background: rgba(255, 252, 245, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--gold-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(59, 40, 32, 0.14);
+      transition: transform 0.2s ease;
+    }
+    #share-invite:hover { transform: scale(1.06); }
+    #share-invite:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 128px;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 70;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(21, 46, 41, 0.92);
+      color: var(--cream);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .ghost-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 210, 138, 0.45);
+      background: rgba(255, 250, 244, 0.08);
+      color: var(--gold-light);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ghost-pill:hover {
+      background: rgba(255, 250, 244, 0.14);
+      border-color: var(--gold-light);
+    }
+    .hero-map {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: rgba(255, 250, 244, 0.72);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .blessing-wall {
+      margin-top: 18px;
+      text-align: left;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .blessing-wall-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .blessing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      max-height: 120px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding: 4px;
+    }
+    .blessing-chip {
+      font-size: 0.72rem;
+      line-height: 1.35;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 250, 244, 0.1);
+      border: 1px solid rgba(232, 210, 138, 0.32);
+      color: var(--cream-dim);
+      max-width: 100%;
+    }
+    .blessing-chip strong {
+      display: block;
+      color: var(--gold-light);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .blessing-form {
+      display: grid;
+      gap: 8px;
+    }
+    .blessing-form input,
+    .blessing-form textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 210, 138, 0.35);
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--cream);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+    }
+    .blessing-form textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+    .blessing-form input::placeholder,
+    .blessing-form textarea::placeholder {
+      color: rgba(255, 250, 244, 0.45);
+    }
+    .blessing-submit {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: transparent;
+      color: var(--gold-light);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .bokeh-orb.haldi-orb {
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.42) 0%, transparent 70%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide-art { transform: none !important; }
+    }
   </style>
 </head>
 <body>
   <canvas id="petal-canvas"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="active">EN</button>
+    <button type="button" data-lang="hi">हिं</button>
+  </div>
+
+  <div id="journey-spine" aria-hidden="true"><div id="journey-spine-fill"></div></div>
+
+  <button id="share-invite" type="button" aria-label="Share invitation" title="Share invitation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+    </svg>
+  </button>
 
   <!-- Music Toggle -->
   <button id="music-toggle" aria-label="Toggle ambient music" title="Toggle music">
@@ -810,7 +1089,7 @@
 
     <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation">
       <div class="envelope-inner-card">
-        <div class="eyebrow" style="margin-bottom: 4px;">You Are Invited</div>
+        <div class="eyebrow" style="margin-bottom: 4px;" data-i18n="invited">You Are Invited</div>
         <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; color: var(--maroon-soft);">Juhi &amp; Himanshu</div>
         <div style="font-size: 0.72rem; color: var(--gold-deep); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 4px;">15 Feb 2027 &bull; Newai</div>
       </div>
@@ -819,11 +1098,11 @@
       <div class="envelope-body">
         <div class="env-text-group">
           <div class="env-label">Juhi &amp; Himanshu</div>
-          <div class="env-date">15 February 2027</div>
+          <div class="env-date" data-i18n="envDate">15 February 2027</div>
         </div>
       </div>
     </div>
-    <div class="env-hint">Tap the seal to open</div>
+    <div class="env-hint" data-i18n="tapSeal">Tap the seal to open</div>
 
     <!-- Corner Flickering Diyas -->
     <div class="diya-row">
@@ -845,25 +1124,25 @@
   <!-- 2. Bride / Groom Side Selection Screen -->
   <section id="chooser-screen" class="overlay-screen hidden">
     <div class="chooser-card">
-      <div class="eyebrow">With Blessings &amp; Love</div>
+      <div class="eyebrow" data-i18n="chooserEyebrow">With Blessings &amp; Love</div>
       <h1 class="chooser-title">Juhi &amp; Himanshu</h1>
-      <p class="chooser-sub">15 February 2027 &bull; Choose your side to begin the journey</p>
+      <p class="chooser-sub" data-i18n="chooserSub">15 February 2027 &bull; Choose your side to begin the journey</p>
 
       <div class="mini-countdown">
-        <div><div class="mini-cd-val" id="m-days">00</div><div class="mini-cd-lbl">Days</div></div>
-        <div><div class="mini-cd-val" id="m-hours">00</div><div class="mini-cd-lbl">Hrs</div></div>
-        <div><div class="mini-cd-val" id="m-mins">00</div><div class="mini-cd-lbl">Min</div></div>
-        <div><div class="mini-cd-val" id="m-secs">00</div><div class="mini-cd-lbl">Sec</div></div>
+        <div><div class="mini-cd-val" id="m-days">00</div><div class="mini-cd-lbl" data-i18n="days">Days</div></div>
+        <div><div class="mini-cd-val" id="m-hours">00</div><div class="mini-cd-lbl" data-i18n="hrs">Hrs</div></div>
+        <div><div class="mini-cd-val" id="m-mins">00</div><div class="mini-cd-lbl" data-i18n="min">Min</div></div>
+        <div><div class="mini-cd-val" id="m-secs">00</div><div class="mini-cd-lbl" data-i18n="sec">Sec</div></div>
       </div>
 
       <div class="side-btn-group">
         <button class="side-btn" onclick="selectSide('groom')">
-          <span>Groom's Side (Himanshu)</span>
-          <span class="sub">Bihar &rarr; Newai &rarr;</span>
+          <span data-i18n="groomSide">Groom's Side</span>
+          <span class="sub" data-i18n="groomRoute">Bihar &rarr; Newai &rarr;</span>
         </button>
         <button class="side-btn" onclick="selectSide('bride')">
-          <span>Bride's Side (Juhi)</span>
-          <span class="sub">Baraana Sahib &rarr;</span>
+          <span data-i18n="brideSide">Bride's Side</span>
+          <span class="sub" data-i18n="brideRoute">Baraana Sahib &rarr;</span>
         </button>
       </div>
     </div>
@@ -872,8 +1151,8 @@
   <!-- Top Bar inside Timeline -->
   <header class="top-bar" id="top-bar" style="display: none;">
     <div class="pill-toggle">
-      <button id="toggle-groom" onclick="switchSide('groom')">Groom's Side</button>
-      <button id="toggle-bride" onclick="switchSide('bride')">Bride's Side</button>
+      <button id="toggle-groom" onclick="switchSide('groom')" data-i18n="groomSide">Groom's Side</button>
+      <button id="toggle-bride" onclick="switchSide('bride')" data-i18n="brideSide">Bride's Side</button>
     </div>
     <div class="step-badge" id="step-badge">1 / 12</div>
   </header>
@@ -886,6 +1165,87 @@
 
   <script>
     const WEDDING_DATE = new Date('2027-02-15T00:00:00+05:30').getTime();
+    const CEREMONY_START = new Date('2027-02-15T21:00:00+05:30');
+    const CALENDAR_DURATION_MS = 3 * 60 * 60 * 1000;
+    const BLESSINGS_KEY = 'jh-blessings-v1';
+    const BLESSINGS_MAX = 30;
+    const LANG_KEY = 'jh-lang';
+    let lang = localStorage.getItem(LANG_KEY) || 'en';
+    let onJourneyScroll = null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let parallaxSlide = null;
+    let onParallaxScroll = null;
+
+    const UI = {
+      en: {
+        invited: 'You Are Invited', envDate: '15 February 2027', tapSeal: 'Tap the seal to open',
+        chooserEyebrow: 'With Blessings & Love', chooserSub: '15 February 2027 • Choose your side to begin the journey',
+        groomSide: "Groom's Side", brideSide: "Bride's Side", groomRoute: 'Bihar → Newai →', brideRoute: 'Baraana Sahib →',
+        groomJourney: "Groom's Side Journey", brideJourney: "Bride's Side Journey", heroDate: '15 February 2027 • Newai',
+        days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', hrs: 'Hrs', min: 'Min', sec: 'Sec',
+        swipeUp: 'Swipe up', next: 'Next', celebrate: 'The wedding day is here!', withLove: 'With Love • Juhi & Himanshu',
+        sendBlessings: '✨ Send Blessings & Flowers', bihar: 'Bihar', blessings: 'Blessings',
+        addCalendar: 'Add to calendar', googleCal: 'Google Calendar', openMaps: 'Open Newai in Maps',
+        wallTitle: 'Wall of blessings', blessNamePh: 'Your name (optional)', blessTextPh: 'A few words of love and blessings…',
+        blessSubmit: 'Add blessing', firstBlessing: 'Be the first to leave a blessing ✨', lovedOne: 'A loved one',
+        linkCopied: 'Invitation link copied', shareText: 'Join us on 15 February 2027 in Newai — open our wedding invitation.',
+        calendarDownloaded: 'Calendar file downloaded', blessSaved: 'Blessing saved on this device'
+      },
+      hi: {
+        invited: 'आप सादर आमंत्रित हैं', envDate: '15 फ़रवरी 2027', tapSeal: 'खोलने के लिए मोहर पर टैप करें',
+        chooserEyebrow: 'आशीर्वाद और प्रेम सहित', chooserSub: '15 फ़रवरी 2027 • यात्रा शुरू करने के लिए अपना पक्ष चुनें',
+        groomSide: 'वर पक्ष', brideSide: 'वधू पक्ष', groomRoute: 'बिहार → नवई →', brideRoute: 'बाराना साहिब →',
+        groomJourney: 'वर पक्ष की यात्रा', brideJourney: 'वधू पक्ष की यात्रा', heroDate: '15 फ़रवरी 2027 • नवई',
+        days: 'दिन', hours: 'घंटे', minutes: 'मिनट', seconds: 'सेकंड', hrs: 'घं.', min: 'मि.', sec: 'से.',
+        swipeUp: 'ऊपर खींचें', next: 'आगे', celebrate: 'विवाह का दिन आ गया है!', withLove: 'प्रेम सहित • जुही और हिमांशु',
+        sendBlessings: '✨ आशीर्वाद और फूल भेजें', bihar: 'बिहार', blessings: 'आशीर्वाद',
+        addCalendar: 'कैलेंडर में जोड़ें', googleCal: 'Google कैलेंडर', openMaps: 'नवई मानचित्र में खोलें',
+        wallTitle: 'आशीर्वाद की दीवार', blessNamePh: 'आपका नाम (वैकल्पिक)', blessTextPh: 'प्रेम और आशीर्वाद की कुछ पंक्तियाँ…',
+        blessSubmit: 'आशीर्वाद जोड़ें', firstBlessing: 'पहले आशीर्वाद दें ✨', lovedOne: 'एक प्रियजन',
+        linkCopied: 'निमंत्रण लिंक कॉपी हो गया', shareText: '15 फ़रवरी 2027 नवई — हमारा विवाह निमंत्रण खोलें।',
+        calendarDownloaded: 'कैलेंडर फ़ाइल डाउनलोड हुई', blessSaved: 'आशीर्वाद इस उपकरण पर सहेजा गया'
+      }
+    };
+
+    function L(key) { return (UI[lang] && UI[lang][key]) || UI.en[key] || key; }
+    function evField(ev, key) {
+      const hiKey = key + '_hi';
+      return lang === 'hi' && ev[hiKey] ? ev[hiKey] : ev[key];
+    }
+    function applyStaticI18n() {
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = L(el.getAttribute('data-i18n')); });
+    }
+    function setLanguage(next) {
+      lang = next === 'hi' ? 'hi' : 'en';
+      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('#lang-toggle button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+      applyStaticI18n();
+      if (document.getElementById('top-bar').style.display === 'flex') {
+        const scroller = document.getElementById('timeline-scroller');
+        const y = scroller ? scroller.scrollTop : 0;
+        buildSlides(currentSide);
+        if (scroller) scroller.scrollTop = y;
+        bindJourneyScroll();
+      }
+    }
+    function updateJourneyProgress() {
+      const scroller = document.getElementById('timeline-scroller');
+      const fill = document.getElementById('journey-spine-fill');
+      if (!scroller || !fill) return;
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      fill.style.height = (max > 0 ? (scroller.scrollTop / max) * 100 : 0) + '%';
+    }
+    function bindJourneyScroll() {
+      const scroller = document.getElementById('timeline-scroller');
+      if (!scroller) return;
+      if (onJourneyScroll) scroller.removeEventListener('scroll', onJourneyScroll);
+      onJourneyScroll = () => updateJourneyProgress();
+      scroller.addEventListener('scroll', onJourneyScroll, { passive: true });
+      updateJourneyProgress();
+    }
 
     const SVGs = {
       lotus: `<svg viewBox="0 0 120 120" fill="none">
@@ -1033,56 +1393,79 @@
     const groomJourney = [
       {
         date: '13 Feb 2027 &bull; Departure',
+        date_hi: '13 फ़र॰ 2027 • प्रस्थान',
         title: 'Leaving from Bihar',
+        title_hi: 'बिहार से रवानगी',
         desc: 'The wedding journey begins by car from home with family, blessings, and festive excitement.',
+        desc_hi: 'परिवार और आशीर्वाद के साथ घर से कार यात्रा की शुरुआत।',
         theme: 'theme-journey',
         art: SVGs.car,
         routeStep: 0,
-        routeText: 'Bihar'
+        routeText: 'Bihar',
+        routeText_hi: 'बिहार'
       },
       {
         date: 'Guided by Divine Blessings',
+        date_hi: 'दिव्य आशीर्वाद से मार्गदर्शित',
         title: 'Blessings of Varanasi',
+        title_hi: 'वाराणसी के आशीर्वाद',
         desc: 'Carrying forward the sacred grace of Kashi Vishwanath and Mother Ganga throughout our wedding journey.',
+        desc_hi: 'काशी विश्वनाथ और माँ गंगा की कृपा हमारे साथ।',
         theme: 'theme-kashi',
         art: SVGs.kashi,
         routeStep: 28,
-        routeText: 'Blessings'
+        routeText: 'Blessings',
+        routeText_hi: 'आशीर्वाद'
       },
       {
         date: 'Guided by Divine Blessings',
+        date_hi: 'दिव्य आशीर्वाद से मार्गदर्शित',
         title: 'Blessings of Ayodhya',
+        title_hi: 'अयोध्या के आशीर्वाद',
         desc: 'Sought in our prayers as we step toward a new chapter of love, harmony, and lifelong togetherness.',
+        desc_hi: 'प्रेम, सौहार्द और नए जीवन की ओर कदम बढ़ते हुए प्रार्थना में।',
         theme: 'theme-ayodhya',
         art: SVGs.ayodhya,
         routeStep: 56,
-        routeText: 'Blessings'
+        routeText: 'Blessings',
+        routeText_hi: 'आशीर्वाद'
       },
       {
         date: '13 Feb 2027 &bull; En Route',
+        date_hi: '13 फ़र॰ 2027 • मार्ग में',
         title: 'Passing Through Jaipur',
+        title_hi: 'जयपुर से होकर',
         desc: 'Entering Rajasthan through the Pink City as the celebrations draw closer.',
+        desc_hi: 'गुलाबी नगरी से राजस्थान में प्रवेश, उत्सव नज़दीक आते हैं।',
         theme: 'theme-jaipur',
         art: SVGs.jaipur,
         routeStep: 82,
-        routeText: 'Jaipur'
+        routeText: 'Jaipur',
+        routeText_hi: 'जयपुर'
       },
       {
         date: '13 Feb 2027 &bull; Arrival',
+        date_hi: '13 फ़र॰ 2027 • आगमन',
         title: 'Reaching Newai',
+        title_hi: 'नवई पहुँचना',
         desc: "Arriving at the bride's hometown of Newai, ready for the joyous wedding festivities.",
+        desc_hi: 'वधू के नगर नवई में आकर विवाह उत्सव के लिए तैयार।',
         theme: 'theme-newai',
         art: SVGs.toran,
         routeStep: 100,
-        routeText: 'Newai'
+        routeText: 'Newai',
+        routeText_hi: 'नवई'
       }
     ];
 
     const brideJourney = [
       {
         date: '13 Feb 2027 &bull; Sacred Start',
+        date_hi: '13 फ़र॰ 2027 • पवित्र आरंभ',
         title: 'Baraana Sahib',
+        title_hi: 'बाराना साहिब',
         desc: "The wedding celebrations begin gracefully at the bride's home with prayers and blessings at Baraana Sahib.",
+        desc_hi: 'वधू के घर बाराना साहिब पर प्रार्थना और आशीर्वाद से उत्सव की शुरुआत।',
         theme: 'theme-baraana',
         art: SVGs.baraana
       }
@@ -1091,53 +1474,74 @@
     const sharedEvents = [
       {
         date: '14 Feb 2027 &bull; Morning',
+        date_hi: '14 फ़र॰ 2027 • प्रातः',
         title: 'Haldi Ceremony',
+        title_hi: 'हल्दी समारोह',
         desc: 'A vibrant morning filled with turmeric, laughter, marigolds, and warm family traditions.',
+        desc_hi: 'हल्दी, हँसी, गेंदे के फूल और पारिवारिक रीति-रिवाजों से भरी सुबह।',
         theme: 'theme-haldi',
         art: SVGs.haldi,
         fx: 'haldi'
       },
       {
         date: '14 Feb 2027 &bull; Evening',
+        date_hi: '14 फ़र॰ 2027 • संध्या',
         title: 'Mehndi',
+        title_hi: 'मेहंदी',
         desc: 'Intricate henna designs, folk songs, and colorful moments as both families celebrate together.',
+        desc_hi: 'मेहंदी, लोक गीत और दोनों परिवारों का रंगीन उत्सव।',
         theme: 'theme-mehndi',
         art: SVGs.mehndi
       },
       {
         date: '14 Feb 2027 &bull; 8:00 PM',
+        date_hi: '14 फ़र॰ 2027 • रात 8:00',
         title: 'Sangeet Night',
+        title_hi: 'संगीत संध्या',
         desc: 'An evening of music, dance performances, and celebration under the lights.',
+        desc_hi: 'संगीत, नृत्य और उजालों में जश्न की शाम।',
         theme: 'theme-sangeet',
         art: SVGs.sangeet,
         fx: 'sangeet'
       },
       {
         date: '15 Feb 2027 &bull; Morning',
+        date_hi: '15 फ़र॰ 2027 • प्रातः',
         title: 'Maticore & Traditional Rituals',
+        title_hi: 'माटीचोर और पारंपरिक अनुष्ठान',
         desc: 'Auspicious morning ceremonies honoring heritage, family blessings, and sacred customs.',
+        desc_hi: 'विरासत, परिवार के आशीर्वाद और पवित्र रीति-रिवाज।',
         theme: 'theme-maticore',
         art: SVGs.kalash
       },
       {
         date: '15 Feb 2027 &bull; 6:00 PM',
+        date_hi: '15 फ़र॰ 2027 • शाम 6:00',
         title: 'Baraat Arrival',
+        title_hi: 'बारात का आगमन',
         desc: 'A grand and joyful procession arriving with dhol, dancing, and warm welcomes.',
+        desc_hi: 'ढोल, नृत्य और गर्मजोशी भरे स्वागत के साथ बारात।',
         theme: 'theme-baraat',
         art: SVGs.baraat,
         fx: 'baraat'
       },
       {
         date: '15 Feb 2027 &bull; 8:00 PM',
+        date_hi: '15 फ़र॰ 2027 • रात 8:00',
         title: 'Reception',
+        title_hi: 'स्वागत समारोह',
         desc: 'Celebrating with friends and family over dinner, smiles, and cherished memories.',
+        desc_hi: 'मित्रों और परिवार के साथ भोज और यादों में उत्सव।',
         theme: 'theme-recept',
         art: SVGs.rings
       },
       {
         date: '15 Feb 2027 &bull; 9:00 PM',
+        date_hi: '15 फ़र॰ 2027 • रात 9:00',
         title: 'Shadi & Traditional Marriage',
+        title_hi: 'शादी और पारंपरिक विवाह',
         desc: 'The sacred vows and traditional wedding rituals uniting Juhi and Himanshu forever.',
+        desc_hi: 'पवित्र संस्कारों से जुही और हिमांशु का मिलन।',
         theme: 'theme-shadi',
         art: SVGs.havan
       }
@@ -1193,39 +1597,233 @@
           <div class="bokeh-orb" style="width:80px;height:80px;bottom:28%;left:22%;animation-delay:0.6s;"></div>
         </div>`;
       }
+      if (fx === 'haldi') {
+        return `<div class="fx-bokeh">
+          <div class="bokeh-orb haldi-orb" style="width:100px;height:100px;top:14%;right:14%;"></div>
+          <div class="bokeh-orb haldi-orb" style="width:70px;height:70px;top:32%;left:10%;animation-delay:0.8s;"></div>
+          <div class="bokeh-orb haldi-orb" style="width:85px;height:85px;bottom:24%;right:22%;animation-delay:1.4s;"></div>
+        </div>`;
+      }
       return '';
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function lightHaptic() {
+      try { navigator.vibrate?.(12); } catch (_) { /* noop */ }
+    }
+
+    async function shareInvite() {
+      const shareData = {
+        title: 'Juhi & Himanshu | Wedding Invitation',
+        text: L('shareText'),
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast(L('linkCopied'));
+      } catch (_) {
+        showToast('Copy this page URL to share');
+      }
+    }
+
+    function loadBlessings() {
+      try {
+        const raw = localStorage.getItem(BLESSINGS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveBlessings(list) {
+      localStorage.setItem(BLESSINGS_KEY, JSON.stringify(list.slice(0, BLESSINGS_MAX)));
+    }
+
+    function renderBlessings() {
+      const container = document.getElementById('blessing-chips');
+      if (!container) return;
+      const items = loadBlessings();
+      if (!items.length) {
+        container.innerHTML = `<span class="blessing-chip" style="opacity:0.72;">${L('firstBlessing')}</span>`;
+        return;
+      }
+      container.innerHTML = items.map(b => {
+        const name = b.name ? escapeHtml(b.name) : L('lovedOne');
+        const text = escapeHtml(b.text);
+        return `<div class="blessing-chip"><strong>${name}</strong>${text}</div>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function submitBlessing(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('bless-name');
+      const textEl = document.getElementById('bless-text');
+      if (!textEl) return;
+      const text = textEl.value.trim();
+      if (!text) return;
+      const name = nameEl ? nameEl.value.trim() : '';
+      const list = loadBlessings();
+      list.unshift({ name, text, at: Date.now() });
+      saveBlessings(list);
+      renderBlessings();
+      textEl.value = '';
+      if (nameEl) nameEl.value = '';
+      burstPetals(28, true);
+      lightHaptic();
+      if (audioCtx && audioCtx.state === 'running') playChime();
+      showToast(L('blessSaved'));
+    }
+
+    function padIcs(n) { return String(n).padStart(2, '0'); }
+
+    function formatIcsLocal(date) {
+      return (
+        date.getFullYear() +
+        padIcs(date.getMonth() + 1) +
+        padIcs(date.getDate()) +
+        'T' +
+        padIcs(date.getHours()) +
+        padIcs(date.getMinutes()) +
+        padIcs(date.getSeconds())
+      );
+    }
+
+    function downloadIcs() {
+      const start = CEREMONY_START;
+      const end = new Date(start.getTime() + CALENDAR_DURATION_MS);
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//JuhiHimanshu//Wedding//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:jh-wedding-2027@local',
+        'DTSTAMP:' + formatIcsLocal(new Date()),
+        'DTSTART;TZID=Asia/Kolkata:' + formatIcsLocal(start),
+        'DTEND;TZID=Asia/Kolkata:' + formatIcsLocal(end),
+        'SUMMARY:Juhi & Himanshu — Wedding',
+        'DESCRIPTION:Wedding celebration with family and friends.',
+        'LOCATION:Newai, Rajasthan, India',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'juhi-himanshu-wedding.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(L('calendarDownloaded'));
+    }
+
+    function openGoogleCalendar() {
+      const start = CEREMONY_START;
+      const end = new Date(start.getTime() + CALENDAR_DURATION_MS);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const url =
+        'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        '&text=' + encodeURIComponent('Juhi & Himanshu — Wedding') +
+        '&dates=' + fmt(start) + '/' + fmt(end) +
+        '&details=' + encodeURIComponent('Wedding celebration — 15 February 2027') +
+        '&location=' + encodeURIComponent('Newai, Rajasthan, India');
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function detachParallax() {
+      const scroller = document.getElementById('timeline-scroller');
+      if (onParallaxScroll && scroller) scroller.removeEventListener('scroll', onParallaxScroll);
+      if (parallaxSlide) {
+        const art = parallaxSlide.querySelector('.slide-art');
+        if (art) art.style.transform = '';
+      }
+      onParallaxScroll = null;
+      parallaxSlide = null;
+    }
+
+    function attachParallax(slide) {
+      if (reduceMotion) return;
+      detachParallax();
+      const scroller = document.getElementById('timeline-scroller');
+      const art = slide.querySelector('.slide-art');
+      if (!scroller || !art) return;
+      parallaxSlide = slide;
+      onParallaxScroll = () => {
+        if (!parallaxSlide) return;
+        const rect = parallaxSlide.getBoundingClientRect();
+        const rootRect = scroller.getBoundingClientRect();
+        const centerOffset = (rect.top + rect.height / 2) - (rootRect.top + rootRect.height / 2);
+        const shift = Math.max(-12, Math.min(12, centerOffset * 0.08));
+        art.style.transform = `translateY(${shift}px) scale(1)`;
+      };
+      scroller.addEventListener('scroll', onParallaxScroll, { passive: true });
+      onParallaxScroll();
     }
 
     function sendBlessing() {
       burstPetals(55, true);
+      lightHaptic();
       if (audioCtx && audioCtx.state === 'running') playChime();
     }
 
     function buildSlides(side) {
+      detachParallax();
       currentSide = side;
       const scroller = document.getElementById('timeline-scroller');
       const dotsNav = document.getElementById('progress-dots');
       const events = (side === 'groom' ? groomJourney : brideJourney).concat(sharedEvents);
       const totalSlides = events.length + 1;
+      const journeyEyebrow = side === 'groom' ? L('groomJourney') : L('brideJourney');
 
       let html = `
         <section class="slide theme-hero in-view" data-index="1">
           <div class="slide-art">${SVGs.lotus}</div>
           <div class="slide-content">
-            <div class="eyebrow">${side === 'groom' ? "Groom's Side Journey" : "Bride's Side Journey"}</div>
+            <div class="eyebrow">${journeyEyebrow}</div>
             <h1 class="slide-title">Juhi &amp; Himanshu</h1>
             <div class="divider"></div>
-            <p class="slide-desc" style="margin-bottom: 6px;">15 February 2027 &bull; Newai</p>
+            <p class="slide-desc" style="margin-bottom: 6px;">${L('heroDate')}</p>
             <div class="hero-countdown">
-              <div class="cd-box"><div class="cd-num" id="h-days">00</div><div class="cd-lbl">Days</div></div>
-              <div class="cd-box"><div class="cd-num" id="h-hours">00</div><div class="cd-lbl">Hours</div></div>
-              <div class="cd-box"><div class="cd-num" id="h-mins">00</div><div class="cd-lbl">Minutes</div></div>
-              <div class="cd-box"><div class="cd-num" id="h-secs">00</div><div class="cd-lbl">Seconds</div></div>
+              <div class="cd-box"><div class="cd-num" id="h-days">00</div><div class="cd-lbl">${L('days')}</div></div>
+              <div class="cd-box"><div class="cd-num" id="h-hours">00</div><div class="cd-lbl">${L('hours')}</div></div>
+              <div class="cd-box"><div class="cd-num" id="h-mins">00</div><div class="cd-lbl">${L('minutes')}</div></div>
+              <div class="cd-box"><div class="cd-num" id="h-secs">00</div><div class="cd-lbl">${L('seconds')}</div></div>
             </div>
-            <div class="celebrate-msg" id="celebrate-msg">The wedding day is here!</div>
+            <div class="celebrate-msg" id="celebrate-msg">${L('celebrate')}</div>
+            <div class="hero-actions">
+              <button type="button" class="ghost-pill" onclick="downloadIcs()">${L('addCalendar')}</button>
+              <button type="button" class="ghost-pill" onclick="openGoogleCalendar()">${L('googleCal')}</button>
+            </div>
+            <a class="hero-map" href="https://maps.google.com/?q=Newai,Rajasthan" target="_blank" rel="noopener noreferrer">${L('openMaps')}</a>
           </div>
           <div class="scroll-cue">
-            <span>Swipe up</span>
+            <span>${L('swipeUp')}</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M6 9l6 6 6-6"></path>
             </svg>
@@ -1237,42 +1835,55 @@
 
       events.forEach((ev, idx) => {
         const isLast = idx === events.length - 1;
+        const title = evField(ev, 'title');
         const routeHtml = (side === 'groom' && typeof ev.routeStep === 'number') ? `
           <div class="route-tracker">
-            <span class="route-label">Bihar</span>
+            <span class="route-label">${L('bihar')}</span>
             <div class="route-line">
               <span class="route-car" style="left: ${ev.routeStep}%;">🚗</span>
             </div>
-            <span class="route-label">${ev.routeText}</span>
+            <span class="route-label">${evField(ev, 'routeText')}</span>
           </div>
         ` : '';
 
         html += `
+          <div class="journey-bridge" aria-hidden="true"><div class="journey-bridge-path"></div></div>
           <section class="slide ${ev.theme}" data-index="${idx + 2}" data-fx="${ev.fx || ''}">
             ${getSlideFX(ev.fx)}
             <div class="slide-art">${ev.art}</div>
             <div class="slide-content">
               ${routeHtml}
-              <div class="event-meta">${ev.date}</div>
-              <h2 class="slide-title">${ev.title}</h2>
-              <p class="slide-desc">${ev.desc}</p>
-              ${isLast ? `<button class="bless-btn" onclick="sendBlessing()">✨ Send Blessings &amp; Flowers</button>` : ''}
+              <div class="event-meta">${evField(ev, 'date')}</div>
+              <h2 class="slide-title">${title}</h2>
+              <p class="slide-desc">${evField(ev, 'desc')}</p>
+              ${isLast ? `
+                <button class="bless-btn" onclick="sendBlessing()">${L('sendBlessings')}</button>
+                <div class="blessing-wall">
+                  <div class="blessing-wall-title">${L('wallTitle')}</div>
+                  <div class="blessing-chips" id="blessing-chips"></div>
+                  <form class="blessing-form" id="blessing-form" onsubmit="submitBlessing(event)">
+                    <input type="text" id="bless-name" placeholder="${L('blessNamePh')}" maxlength="40" autocomplete="name" />
+                    <textarea id="bless-text" placeholder="${L('blessTextPh')}" maxlength="120" required></textarea>
+                    <button type="submit" class="blessing-submit">${L('blessSubmit')}</button>
+                  </form>
+                </div>
+              ` : ''}
             </div>
             ${!isLast ? `
               <div class="scroll-cue">
-                <span>Next</span>
+                <span>${L('next')}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M6 9l6 6 6-6"></path>
                 </svg>
               </div>
             ` : `
               <div class="scroll-cue" style="animation: none; opacity: 0.78;">
-                <span>With Love &bull; Juhi &amp; Himanshu</span>
+                <span>${L('withLove')}</span>
               </div>
             `}
           </section>
         `;
-        dotsHtml += `<div class="progress-dot" data-target="${idx + 2}" title="${ev.title}"></div>`;
+        dotsHtml += `<div class="progress-dot" data-target="${idx + 2}" title="${title.replace(/"/g, '&quot;')}"></div>`;
       });
 
       scroller.innerHTML = html;
@@ -1296,6 +1907,7 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
+            attachParallax(entry.target);
             const idx = entry.target.getAttribute('data-index');
             const fx = entry.target.getAttribute('data-fx');
             document.getElementById('step-badge').textContent = `${idx} / ${totalSlides}`;
@@ -1304,11 +1916,14 @@
             });
             if (fx === 'baraat') burstPetals(38, false);
             if (fx === 'haldi') burstPetals(20, false);
+          } else if (parallaxSlide === entry.target) {
+            detachParallax();
           }
         });
       }, { root: scroller, threshold: 0.55 });
 
       scroller.querySelectorAll('.slide').forEach(slide => observer.observe(slide));
+      renderBlessings();
       prevValues = {};
       updateCountdowns();
     }
@@ -1318,6 +1933,8 @@
       document.getElementById('chooser-screen').classList.add('hidden');
       document.getElementById('top-bar').style.display = 'flex';
       document.getElementById('progress-dots').style.display = 'flex';
+      document.getElementById('journey-spine').classList.add('visible');
+      bindJourneyScroll();
       burstPetals(42, false);
     }
 
@@ -1436,6 +2053,17 @@
       osc.start(now);
       osc.stop(now + 2.5);
     }
+
+    document.querySelectorAll('#lang-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('#lang-toggle button').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    applyStaticI18n();
+
+    document.getElementById('share-invite').addEventListener('click', shareInvite);
 
     const musicBtn = document.getElementById('music-toggle');
     const muteLine = document.getElementById('mute-line');
