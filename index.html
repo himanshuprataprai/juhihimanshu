@@ -58,7 +58,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 40;
+      z-index: 55;
     }
 
     /* Music Toggle Button */
@@ -354,6 +354,44 @@
     }
     .scroll-reveal-decor::before { left: 6px; }
     .scroll-reveal-decor::after { right: 6px; transform: scaleX(-1); }
+    .corner-rose {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.42;
+      filter: drop-shadow(0 4px 12px rgba(214, 96, 104, 0.15));
+    }
+    .corner-rose-tl {
+      top: -8px;
+      left: -12px;
+      width: 120px;
+      height: 120px;
+      animation: floatGentle 5s ease-in-out infinite alternate;
+    }
+    .corner-rose-tr {
+      top: -6px;
+      right: -14px;
+      width: 110px;
+      height: 110px;
+      transform: scaleX(-1);
+      animation: floatGentle 4.2s ease-in-out infinite alternate-reverse;
+    }
+    .corner-rose-bl {
+      bottom: 8%;
+      left: -18px;
+      width: 95px;
+      height: 95px;
+      opacity: 0.28;
+      animation: floatGentle 6s ease-in-out infinite alternate;
+    }
+    .corner-rose-br {
+      bottom: 12%;
+      right: -16px;
+      width: 100px;
+      height: 100px;
+      transform: scaleX(-1);
+      opacity: 0.3;
+      animation: floatGentle 5.5s ease-in-out infinite alternate-reverse;
+    }
     .scroll-reveal-header {
       position: relative;
       z-index: 2;
@@ -805,11 +843,39 @@
       box-shadow: 0 0 12px rgba(232, 210, 138, 0.75);
     }
 
-    .lang-toggle {
+    .bottom-left-controls {
       position: fixed;
-      top: 14px;
-      left: 14px;
+      left: 16px;
+      bottom: max(20px, env(safe-area-inset-bottom));
       z-index: 62;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    #home-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      background: rgba(255, 252, 245, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--gold-deep);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(59, 40, 32, 0.14);
+      transition: transform 0.2s ease;
+    }
+    #home-btn.visible { display: flex; }
+    #home-btn:hover { transform: scale(1.06); }
+    #home-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .lang-toggle {
+      position: static;
       display: inline-flex;
       border-radius: 999px;
       padding: 3px;
@@ -1484,6 +1550,7 @@
       .parchment-viewport { transition: none; }
       .pull-chevron { animation: none; }
       .slide-art { transform: none !important; }
+      .corner-rose { animation: none !important; }
       .peacock-feather,
       .scene-road::after,
       .scene-wave path,
@@ -1501,9 +1568,17 @@
   <canvas id="petal-canvas"></canvas>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language">
-    <button type="button" data-lang="en" class="active">EN</button>
-    <button type="button" data-lang="hi">हिं</button>
+  <div class="bottom-left-controls">
+    <button id="home-btn" type="button" aria-label="Back to start" title="Back to start">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 L12 3 L21 10.5"></path>
+        <path d="M5 9.5 V20 C5 20.55 5.45 21 6 21 H10 V15 H14 V21 H18 C18.55 21 19 20.55 19 20 V9.5"></path>
+      </svg>
+    </button>
+    <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="hi">हिं</button>
+    </div>
   </div>
 
   <div id="journey-spine" aria-hidden="true"><div id="journey-spine-fill"></div></div>
@@ -1572,14 +1647,12 @@
       <div class="envelope-inner-card">
         <div class="eyebrow" style="margin-bottom: 4px;" data-i18n="invited">You Are Invited</div>
         <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; color: var(--maroon-soft);">Juhi &amp; Himanshu</div>
-        <div style="font-size: 0.72rem; color: var(--gold-deep); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 4px;">15 Feb 2027 &bull; Newai</div>
       </div>
       <div class="envelope-flap"></div>
       <div class="wax-seal">J &amp; H</div>
       <div class="envelope-body">
         <div class="env-text-group">
           <div class="env-label">Juhi &amp; Himanshu</div>
-          <div class="env-date" data-i18n="envDate">15 February 2027</div>
         </div>
       </div>
     </div>
@@ -1604,7 +1677,26 @@
 
   <!-- 1b. Pull-to-reveal save the date scroll -->
   <section id="scroll-reveal-screen" class="overlay-screen hidden scroll-reveal-screen" aria-label="Save the date">
-    <div class="scroll-reveal-decor" aria-hidden="true"></div>
+    <div class="scroll-reveal-decor" aria-hidden="true">
+      <svg class="corner-rose corner-rose-tl" viewBox="0 0 120 120" fill="none">
+        <circle cx="52" cy="48" r="14" fill="rgba(230,130,145,0.35)"/>
+        <path d="M52 48 C62 28, 88 32, 78 52 C88 62, 72 78, 52 72 C32 78, 16 62, 26 52 C16 32, 42 28, 52 48 Z" fill="rgba(235,150,165,0.55)" stroke="rgba(200,90,110,0.35)" stroke-width="1"/>
+        <path d="M52 72 C48 92, 56 108, 52 118 C50 108, 54 92, 52 72" fill="rgba(220,120,140,0.45)"/>
+        <ellipse cx="38" cy="58" rx="8" ry="12" fill="rgba(240,170,180,0.4)" transform="rotate(-25 38 58)"/>
+        <ellipse cx="68" cy="56" rx="9" ry="13" fill="rgba(240,170,180,0.38)" transform="rotate(20 68 56)"/>
+      </svg>
+      <svg class="corner-rose corner-rose-tr" viewBox="0 0 120 120" fill="none">
+        <circle cx="52" cy="48" r="14" fill="rgba(230,130,145,0.35)"/>
+        <path d="M52 48 C62 28, 88 32, 78 52 C88 62, 72 78, 52 72 C32 78, 16 62, 26 52 C16 32, 42 28, 52 48 Z" fill="rgba(235,150,165,0.55)" stroke="rgba(200,90,110,0.35)" stroke-width="1"/>
+        <path d="M52 72 C48 92, 56 108, 52 118 C50 108, 54 92, 52 72" fill="rgba(220,120,140,0.45)"/>
+      </svg>
+      <svg class="corner-rose corner-rose-bl" viewBox="0 0 100 100" fill="none">
+        <path d="M50 40 C58 26, 78 30, 70 46 C76 56, 64 68, 50 64 C36 68, 24 56, 30 46 C22 30, 42 26, 50 40 Z" fill="rgba(235,150,165,0.45)"/>
+      </svg>
+      <svg class="corner-rose corner-rose-br" viewBox="0 0 100 100" fill="none">
+        <path d="M50 40 C58 26, 78 30, 70 46 C76 56, 64 68, 50 64 C36 68, 24 56, 30 46 C22 30, 42 26, 50 40 Z" fill="rgba(235,150,165,0.45)"/>
+      </svg>
+    </div>
     <div class="scroll-reveal-header">
       <span class="std-eyebrow" data-i18n="saveTheDate">Save the Date</span>
       <h2 class="std-pull-title" data-i18n="pullToReveal">Pull to Reveal</h2>
@@ -1733,7 +1825,9 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollVelocity = 0;
     let petalsWind = 0;
-    const PETAL_CAP = 80;
+    const PETAL_CAP = 100;
+    let flowerCelebration = false;
+    let petalTick = 0;
 
     const UI = {
       en: {
@@ -3029,12 +3123,21 @@
       JourneyScrollEngine.rebind(side);
     }
 
+    function goHome() {
+      const topBar = document.getElementById('top-bar');
+      if (!topBar || topBar.style.display !== 'flex') return;
+      const world = document.getElementById('journey-world');
+      const hero = world && world.querySelector('.slide[data-index="1"]');
+      if (hero) hero.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
     function selectSide(side) {
       buildSlides(side);
       document.getElementById('chooser-screen').classList.add('hidden');
       document.getElementById('top-bar').style.display = 'flex';
       document.getElementById('progress-dots').style.display = 'flex';
       document.getElementById('journey-spine').classList.add('visible');
+      document.getElementById('home-btn').classList.add('visible');
       JourneyScrollEngine.start(side);
       burstPetals(42, false);
     }
@@ -3069,7 +3172,8 @@
           footer.classList.add('visible');
           if (!widget.dataset.done) {
             widget.dataset.done = '1';
-            burstPetals(40, false);
+            setFlowerCelebration(true);
+            burstPetals(56, false);
             lightHaptic();
           }
         }
@@ -3116,6 +3220,7 @@
         continueBtn.addEventListener('click', () => {
           document.getElementById('scroll-reveal-screen').classList.add('hidden');
           document.getElementById('chooser-screen').classList.remove('hidden');
+          setFlowerCelebration(false);
           burstPetals(24, false);
         });
       }
@@ -3132,6 +3237,8 @@
       setTimeout(() => {
         document.getElementById('envelope-screen').classList.add('hidden');
         document.getElementById('scroll-reveal-screen').classList.remove('hidden');
+        setFlowerCelebration(true);
+        burstPetals(48, false);
       }, 1050);
     }
     envelope.addEventListener('click', openEnvelope);
@@ -3139,10 +3246,17 @@
       if (e.key === 'Enter' || e.key === ' ') openEnvelope();
     });
 
-    // Soft Marigold, Gold & Rose Floating Petals Canvas
+    // Rose petals, gold confetti & floating florals
     const canvas = document.getElementById('petal-canvas');
     const ctx = canvas.getContext('2d');
     let petals = [];
+
+    const ROSE_COLORS = [
+      'rgba(240, 160, 175, 0.72)', 'rgba(230, 130, 150, 0.68)', 'rgba(250, 185, 195, 0.65)',
+      'rgba(220, 110, 130, 0.55)', 'rgba(255, 200, 210, 0.6)'
+    ];
+    const GOLD_COLORS = ['rgba(232, 210, 138, 0.85)', 'rgba(197, 155, 39, 0.75)', 'rgba(255, 230, 160, 0.8)'];
+    const DOT_COLORS = ['rgba(245, 175, 190, 0.55)', 'rgba(255, 210, 220, 0.5)'];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -3151,20 +3265,97 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
+    function pickParticleType(celebrate) {
+      const r = Math.random();
+      if (celebrate) {
+        if (r < 0.48) return 'rose';
+        if (r < 0.72) return 'gold';
+        if (r < 0.88) return 'dot';
+        return 'marigold';
+      }
+      if (r < 0.35) return 'rose';
+      if (r < 0.55) return 'marigold';
+      if (r < 0.75) return 'gold';
+      return 'dot';
+    }
+
     function createPetal(burst = false, fromBottom = false) {
-      const colors = ['rgba(197,155,39,0.55)', 'rgba(232,210,138,0.65)', 'rgba(238,164,82,0.55)', 'rgba(214,96,104,0.48)'];
+      const celebrate = flowerCelebration || burst;
+      const type = pickParticleType(celebrate);
+      const depth = Math.random();
+      const scale = 0.55 + depth * 0.85;
+      let r = (Math.random() * 5 + 3) * scale;
+      if (type === 'gold') r = Math.random() * 3 + 2;
+      if (type === 'dot') r = Math.random() * 2.5 + 1.5;
+      const palette = type === 'rose' ? ROSE_COLORS : type === 'gold' ? GOLD_COLORS : type === 'dot' ? DOT_COLORS
+        : ['rgba(197,155,39,0.55)', 'rgba(232,210,138,0.65)', 'rgba(238,164,82,0.55)'];
+      const speedMul = celebrate ? 1.15 : 1;
       return {
-        x: burst ? canvas.width * 0.5 + (Math.random() - 0.5) * 180 : Math.random() * canvas.width,
-        y: fromBottom ? canvas.height - 40 : (burst ? canvas.height * 0.45 + (Math.random() - 0.5) * 80 : -15),
-        r: Math.random() * 4.5 + 2.5,
-        vx: burst ? (Math.random() - 0.5) * 5.8 : (Math.random() - 0.5) * 0.7,
-        vy: fromBottom ? Math.random() * -8 - 3 : (burst ? Math.random() * -4.2 - 1.5 : Math.random() * 1.0 + 0.4),
+        x: burst ? canvas.width * 0.5 + (Math.random() - 0.5) * (celebrate ? 240 : 180) : Math.random() * canvas.width,
+        y: fromBottom ? canvas.height - 40 : (burst ? canvas.height * 0.42 + (Math.random() - 0.5) * 100 : -20 - Math.random() * 80),
+        r,
+        w: type === 'gold' ? r * (1.6 + Math.random()) : r,
+        h: type === 'gold' ? r * 0.45 : r,
+        vx: burst ? (Math.random() - 0.5) * 6.2 : (Math.random() - 0.5) * (celebrate ? 1.1 : 0.7),
+        vy: (fromBottom ? Math.random() * -8 - 3 : (burst ? Math.random() * -4.5 - 1.2 : Math.random() * 1.2 + 0.55)) * speedMul,
         gravity: burst ? 0.09 : 0,
         rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.06,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        burst
+        vrot: (Math.random() - 0.5) * (celebrate ? 0.09 : 0.06),
+        color: palette[Math.floor(Math.random() * palette.length)],
+        type,
+        depth,
+        phase: Math.random() * Math.PI * 2,
+        burst,
+        sway: celebrate ? 0.35 + Math.random() * 0.45 : 0.12 + Math.random() * 0.2
       };
+    }
+
+    function drawRosePetalShape(ctx, rad) {
+      ctx.beginPath();
+      ctx.moveTo(0, -rad);
+      ctx.bezierCurveTo(rad * 0.9, -rad * 0.15, rad * 0.85, rad * 0.75, 0, rad);
+      ctx.bezierCurveTo(-rad * 0.85, rad * 0.75, -rad * 0.9, -rad * 0.15, 0, -rad);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawParticle(ctx, p) {
+      if (!reduceMotion && p.depth < 0.32) {
+        ctx.filter = `blur(${(1 - p.depth / 0.32) * 2.2}px)`;
+      }
+      ctx.globalAlpha = 0.35 + p.depth * 0.58;
+      ctx.fillStyle = p.color;
+      if (p.type === 'gold') {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      } else if (p.type === 'dot') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.type === 'rose') {
+        drawRosePetalShape(ctx, p.r);
+      } else {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.filter = 'none';
+      ctx.globalAlpha = 1;
+    }
+
+    function setFlowerCelebration(on) {
+      flowerCelebration = !!on;
+      if (reduceMotion || !on) return;
+      const target = 52;
+      while (petals.length < target && petals.length < PETAL_CAP) {
+        const p = createPetal(false, false);
+        p.y = Math.random() * canvas.height;
+        petals.push(p);
+      }
+    }
+
+    function isSaveDateVisible() {
+      const el = document.getElementById('scroll-reveal-screen');
+      return el && !el.classList.contains('hidden');
     }
 
     function burstPetals(count, fromBottom = false) {
@@ -3180,11 +3371,23 @@
     }
 
     function animatePetals() {
+      petalTick++;
+      if (!reduceMotion) {
+        const wantCelebrate = isSaveDateVisible();
+        if (wantCelebrate !== flowerCelebration) setFlowerCelebration(wantCelebrate);
+        const ambientTarget = flowerCelebration ? 50 : 24;
+        if (petals.length < ambientTarget && petalTick % 12 === 0 && petals.length < PETAL_CAP) {
+          petals.push(createPetal(false, false));
+        }
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = petals.length - 1; i >= 0; i--) {
         const p = petals[i];
         p.vy += p.gravity;
-        if (!p.burst && !reduceMotion) p.vx += petalsWind * 0.08;
+        if (!p.burst && !reduceMotion) {
+          p.vx += petalsWind * 0.08;
+          p.x += Math.sin(petalTick * 0.028 + p.phase) * p.sway;
+        }
         p.x += p.vx;
         p.y += p.vy;
         p.rot += p.vrot;
@@ -3192,13 +3395,10 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
-        ctx.fill();
+        drawParticle(ctx, p);
         ctx.restore();
 
-        if (p.y > canvas.height + 24 || p.x < -30 || p.x > canvas.width + 30) {
+        if (p.y > canvas.height + 30 || p.x < -40 || p.x > canvas.width + 40) {
           if (p.burst) {
             petals.splice(i, 1);
           } else {
@@ -3247,6 +3447,7 @@
     applyStaticI18n();
 
     document.getElementById('share-invite').addEventListener('click', shareInvite);
+    document.getElementById('home-btn').addEventListener('click', goHome);
 
     const musicBtn = document.getElementById('music-toggle');
     const muteLine = document.getElementById('mute-line');
