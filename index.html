@@ -88,62 +88,121 @@
       pointer-events: none;
     }
 
-    /* Envelope Styling */
+    /* Sacred Header (Ganesh & Radha Rani) above Envelope */
+    .ganesh-header {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+    }
+    .deity-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 8px;
+    }
+    .deity-svg {
+      width: 62px;
+      height: 62px;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.38));
+    }
+    .deity-divider {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+    }
+    .mantra-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      opacity: 0.92;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Upgraded Envelope Styling (No Text Overlap) */
     .envelope-wrap {
-      width: min(340px, 90vw);
-      height: 230px;
+      width: min(350px, 90vw);
+      height: 265px;
       position: relative;
       cursor: pointer;
-      perspective: 900px;
+      perspective: 1000px;
     }
     .envelope-body {
       position: absolute;
       inset: 0;
-      background: linear-gradient(145deg, #6E1924, #4A0D16);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 10px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+      background: linear-gradient(155deg, #6E1924 0%, #460B14 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      border-radius: 12px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), inset 0 0 0 6px rgba(43, 7, 12, 0.35), inset 0 0 0 7px rgba(212, 175, 55, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       text-align: center;
-      padding: 20px;
+      padding: 20px 20px 26px;
       overflow: hidden;
+    }
+    /* Subtle side pocket lines */
+    .envelope-body::before,
+    .envelope-body::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 55%;
+      height: 60%;
+      pointer-events: none;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .envelope-body::before {
+      left: 0;
+      background: linear-gradient(to top right, rgba(35, 5, 10, 0.38), transparent 60%);
+      transform: skewY(24deg);
+      transform-origin: bottom left;
+    }
+    .envelope-body::after {
+      right: 0;
+      background: linear-gradient(to top left, rgba(35, 5, 10, 0.38), transparent 60%);
+      transform: skewY(-24deg);
+      transform-origin: bottom right;
     }
     .envelope-flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 55%;
-      background: linear-gradient(180deg, #7E1E2B 0%, #55101A 100%);
+      height: 46%;
+      background: linear-gradient(180deg, #82202E 0%, #55101A 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      border-top: 1.5px solid rgba(212, 175, 55, 0.5);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.38));
       z-index: 3;
+      border-radius: 12px 12px 0 0;
     }
     .envelope-wrap.open .envelope-flap {
       transform: rotateX(175deg);
     }
     .wax-seal {
       position: absolute;
-      top: 46%;
+      top: 44%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #F0C95A, #B8860B 65%, #7A5404 100%);
-      border: 2px solid #F9E9B8;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      background: radial-gradient(circle at 32% 28%, #F6D87A, #C49312 62%, #7A5404 100%);
+      border: 2px solid #FAF0CA;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 0 8px rgba(122, 84, 4, 0.5);
       z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #2B070C;
       letter-spacing: 0.04em;
@@ -153,23 +212,36 @@
       transform: translate(-50%, -50%) scale(1.25);
       opacity: 0;
     }
+    .env-text-group {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+    }
     .env-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
+      font-size: 1.95rem;
+      font-weight: 600;
       color: var(--gold-soft);
-      margin-top: 28px;
       letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+    .env-date {
+      font-size: 0.8rem;
+      color: rgba(243, 226, 169, 0.85);
+      margin-top: 5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
     .env-hint {
-      margin-top: 18px;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
+      margin-top: 22px;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(243, 226, 169, 0.78);
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
-      0%, 100% { opacity: 0.55; }
+      0%, 100% { opacity: 0.5; }
       50% { opacity: 1; }
     }
 
@@ -485,15 +557,68 @@
     </svg>
   </button>
 
-  <!-- 1. Envelope Reveal Screen -->
+  <!-- 1. Upgraded Envelope Reveal Screen with Ganesh Bhagwan SVG -->
   <section id="envelope-screen" class="overlay-screen">
+    <div class="ganesh-header">
+      <div class="deity-row">
+        <!-- Minimalist Golden Lord Ganesh SVG -->
+        <svg class="deity-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lord Ganesh">
+          <!-- Crown / Mukut -->
+          <path d="M46 28 C52 16, 68 16, 74 28" stroke="#F3E2A9" stroke-width="3" stroke-linecap="round"/>
+          <path d="M51 22 C56 10, 64 10, 69 22" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="60" cy="10" r="2.6" fill="#F3E2A9"/>
+          <!-- Tilak -->
+          <path d="M56 36 C58 32, 62 32, 64 36" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="60" cy="40" r="2.2" fill="#F3E2A9"/>
+          <!-- Left & Right Ears -->
+          <path d="M42 40 C26 36, 20 54, 30 68 C34 74, 42 72, 46 66" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 40 C94 36, 100 54, 90 68 C86 74, 78 72, 74 66" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Forehead & Iconic Trunk -->
+          <path d="M44 36 C52 28, 68 28, 76 36 C80 42, 76 54, 68 58 C60 62, 54 66, 54 78 C54 90, 64 96, 74 92 C80 90, 82 84, 78 80" stroke="#F3E2A9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Eyes -->
+          <path d="M48 48 C50 46, 53 46, 55 48" stroke="#F3E2A9" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M65 48 C67 46, 70 46, 72 48" stroke="#F3E2A9" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Subtle Base Curve -->
+          <path d="M42 100 C54 106, 66 106, 78 100" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+
+        <div class="deity-divider"></div>
+
+        <!-- Minimalist Golden Radha Rani SVG -->
+        <svg class="deity-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Radha Rani">
+          <!-- Peacock Feather / Mor Pankh Accent -->
+          <path d="M72 24 C84 10, 96 14, 90 28 C86 36, 76 34, 72 28" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="84" cy="21" r="3" fill="#F3E2A9"/>
+          <!-- Crown / Mukut & Mangtikka -->
+          <path d="M42 36 C50 20, 70 20, 78 36" stroke="#F3E2A9" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M60 22 L60 35" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="39" r="3" fill="#F3E2A9"/>
+          <!-- Graceful Face Contour & Veil (Odhni) -->
+          <path d="M36 42 C28 58, 30 82, 42 98" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M84 42 C92 58, 90 82, 78 98" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M44 46 C44 68, 52 82, 60 84 C68 82, 76 68, 76 46" stroke="#F3E2A9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Bindi -->
+          <circle cx="60" cy="49" r="2.2" fill="#D4AF37"/>
+          <!-- Serene Closed/Graceful Eyes -->
+          <path d="M49 57 C52 54, 55 54, 57 57" stroke="#F3E2A9" stroke-width="2" stroke-linecap="round"/>
+          <path d="M63 57 C65 54, 68 54, 71 57" stroke="#F3E2A9" stroke-width="2" stroke-linecap="round"/>
+          <!-- Gentle Smile & Nose Pin -->
+          <path d="M55 71 C58 74, 62 74, 65 71" stroke="#F3E2A9" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Lotus / Garland Base -->
+          <path d="M44 96 C54 102, 66 102, 76 96" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="mantra-text">॥ श्री गणेशाय नमः &bull; राधे राधे ॥</div>
+    </div>
+
     <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation">
       <div class="envelope-flap"></div>
       <div class="wax-seal">J &amp; H</div>
       <div class="envelope-body">
-        <div class="eyebrow">Save The Date</div>
-        <div class="env-label">Juhi &amp; Himanshu</div>
-        <div style="font-size: 0.82rem; color: var(--gold-soft); margin-top: 6px; letter-spacing: 0.08em;">15 February 2027</div>
+        <div class="env-text-group">
+          <div class="env-label">Juhi &amp; Himanshu</div>
+          <div class="env-date">15 February 2027</div>
+        </div>
       </div>
     </div>
     <div class="env-hint">Tap the seal to open</div>
