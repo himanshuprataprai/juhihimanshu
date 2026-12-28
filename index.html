@@ -445,13 +445,89 @@
       border-left: 1px solid rgba(197, 155, 39, 0.35);
       border-right: 1px solid rgba(197, 155, 39, 0.35);
       background: #F9F0DE;
-      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: height 0.45s cubic-bezier(0.34, 1.25, 0.48, 1);
+      box-shadow: inset 0 0 calc(var(--reveal) * 40px) rgba(232, 210, 138, calc(var(--reveal) * 0.35));
     }
     .parchment-widget.is-dragging .parchment-viewport { transition: none; }
     .parchment-widget.is-revealed .parchment-viewport {
       height: calc(36px + 248px);
+      animation: revealViewportGlow 1.2s ease-out;
+    }
+    @keyframes revealViewportGlow {
+      0% { box-shadow: inset 0 0 0 rgba(232, 210, 138, 0); }
+      40% { box-shadow: inset 0 0 48px rgba(232, 210, 138, 0.55), 0 0 28px rgba(232, 210, 138, 0.25); }
+      100% { box-shadow: inset 0 0 24px rgba(232, 210, 138, 0.28); }
+    }
+    .parchment-widget.pulling .parchment-roller-bottom {
+      animation: rollerWiggle 0.35s ease-in-out infinite alternate;
+    }
+    @keyframes rollerWiggle {
+      from { transform: translateY(0); }
+      to { transform: translateY(2px); }
     }
     .parchment-sheet {
+      transform: scale(calc(0.94 + var(--reveal) * 0.06)) translateY(calc((1 - var(--reveal)) * 12px));
+      opacity: calc(0.35 + var(--reveal) * 0.65);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .parchment-widget.is-dragging .parchment-sheet { transition: none; }
+    .parchment-widget.is-revealed .parchment-sheet {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    .parchment-widget.is-revealed .std-day {
+      animation: datePop 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+      text-shadow: 0 0 24px rgba(232, 210, 138, 0.45);
+    }
+    @keyframes datePop {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .parchment-widget.is-revealed .std-weekday,
+    .parchment-widget.is-revealed .std-month,
+    .parchment-widget.is-revealed .std-year,
+    .parchment-widget.is-revealed .std-detail {
+      animation: lineFadeUp 0.7s ease forwards;
+      opacity: 0;
+    }
+    .parchment-widget.is-revealed .std-weekday { animation-delay: 0.15s; }
+    .parchment-widget.is-revealed .std-month { animation-delay: 0.28s; }
+    .parchment-widget.is-revealed .std-year { animation-delay: 0.38s; }
+    .parchment-widget.is-revealed .std-detail { animation-delay: 0.5s; }
+    @keyframes lineFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .scroll-reveal-screen.reveal-complete::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 200, 210, 0.35) 0%, transparent 55%);
+      animation: revealBloomFlash 1.4s ease-out forwards;
+      z-index: 0;
+    }
+    @keyframes revealBloomFlash {
+      0% { opacity: 0; }
+      25% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .reveal-flower {
+      position: fixed;
+      top: -24px;
+      z-index: 56;
+      pointer-events: none;
+      font-size: 14px;
+      opacity: 0.85;
+      animation: revealFlowerFall linear forwards;
+    }
+    @keyframes revealFlowerFall {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      8% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(540deg) scale(1.1); opacity: 0.2; }
+    }
+    .parchment-sheet-inner {
       min-height: 280px;
       padding: 18px 20px 28px;
       background:
@@ -564,6 +640,57 @@
       flex-direction: column;
       gap: 10px;
       align-items: center;
+      width: 100%;
+    }
+    .std-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+    .std-action-row .std-cal-btn {
+      flex: 1 1 140px;
+      justify-content: center;
+      max-width: 200px;
+    }
+    .parchment-widget:not(.is-revealed) {
+      cursor: grab;
+    }
+    .parchment-widget.is-dragging {
+      cursor: grabbing;
+    }
+    .journey-quick-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: max(82px, calc(56px + env(safe-area-inset-bottom)));
+      z-index: 58;
+      display: none;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(16, 36, 32, 0.88);
+      border: 1px solid rgba(232, 210, 138, 0.38);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .journey-quick-bar.visible { display: flex; }
+    .journey-quick-bar button {
+      border: none;
+      background: transparent;
+      color: var(--gold-light);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .journey-quick-bar button:hover {
+      background: rgba(255, 250, 244, 0.1);
     }
     .std-cal-btn {
       display: inline-flex;
@@ -1548,6 +1675,13 @@
 
     @media (prefers-reduced-motion: reduce) {
       .parchment-viewport { transition: none; }
+      .parchment-widget.is-revealed .std-day,
+      .parchment-widget.is-revealed .std-weekday,
+      .parchment-widget.is-revealed .std-month,
+      .parchment-widget.is-revealed .std-year,
+      .parchment-widget.is-revealed .std-detail { animation: none; opacity: 1; transform: none; }
+      .scroll-reveal-screen.reveal-complete::after { animation: none; display: none; }
+      .reveal-flower { display: none; }
       .pull-chevron { animation: none; }
       .slide-art { transform: none !important; }
       .corner-rose { animation: none !important; }
@@ -1705,6 +1839,7 @@
       <div class="parchment-roller parchment-roller-top" aria-hidden="true"></div>
       <div class="parchment-viewport">
         <div class="parchment-sheet">
+          <div class="parchment-sheet-inner">
           <svg class="parchment-ganesha" viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <path d="M18 14 C20 10, 28 10, 30 14" stroke="#9A7414" stroke-width="1.5"/>
             <circle cx="24" cy="10" r="1.5" fill="#C59B27"/>
@@ -1718,6 +1853,7 @@
             <div class="std-year">2027</div>
           </div>
           <p class="std-detail" data-i18n="stdDetail">Shadi at 9:00 PM · Newai, Rajasthan</p>
+          </div>
         </div>
       </div>
       <div class="parchment-roller parchment-roller-bottom" id="parchment-pull-handle" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="Pull to reveal date">
@@ -1726,7 +1862,6 @@
       <div class="parchment-tassel" aria-hidden="true"></div>
     </div>
     <div class="scroll-reveal-footer" id="scroll-reveal-footer">
-      <p class="std-see-you" id="std-see-you" data-i18n="seeYouOn">See you on Monday, 15 February 2027</p>
       <div class="std-countdown" aria-live="polite">
         <span><span id="s-days">00</span> <span data-i18n="days">Days</span></span>
         <span>•</span>
@@ -1737,9 +1872,9 @@
         <span><span id="s-secs">00</span> <span data-i18n="sec">Sec</span></span>
       </div>
       <div class="std-actions">
-        <button type="button" class="std-cal-btn" onclick="downloadIcs()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          <span data-i18n="addCalendar">Add to calendar</span>
+        <button type="button" class="std-cal-btn" onclick="openVenueMap()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span data-i18n="openMapsShort">Map</span>
         </button>
         <button type="button" class="std-continue" id="std-continue" data-i18n="continueInvite">Continue to invitation</button>
       </div>
@@ -1785,6 +1920,11 @@
   <!-- Right-Edge Vertical Progress Dots -->
   <nav class="progress-dots" id="progress-dots" aria-label="Event navigation"></nav>
 
+  <div class="journey-quick-bar" id="journey-quick-bar" aria-label="Quick actions">
+    <button type="button" onclick="downloadIcs()" data-i18n="addCalendar">Calendar</button>
+    <button type="button" onclick="openVenueMap()" data-i18n="openMapsShort">Map</button>
+  </div>
+
   <!-- 3. Cinematic scroll timeline -->
   <main id="timeline-scroller">
     <div id="journey-path-layer" aria-hidden="true" data-mode="groom">
@@ -1820,12 +1960,13 @@
     const CALENDAR_DURATION_MS = 3 * 60 * 60 * 1000;
     const BLESSINGS_KEY = 'jh-blessings-v1';
     const BLESSINGS_MAX = 30;
+    const VENUE_MAP_URL = 'https://maps.google.com/?q=Newai,Rajasthan';
     const LANG_KEY = 'jh-lang';
     let lang = localStorage.getItem(LANG_KEY) || 'en';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollVelocity = 0;
     let petalsWind = 0;
-    const PETAL_CAP = 100;
+    const PETAL_CAP = 130;
     let flowerCelebration = false;
     let petalTick = 0;
 
@@ -1845,7 +1986,8 @@
         calendarDownloaded: 'Calendar file downloaded', blessSaved: 'Blessing saved on this device',
         saveTheDate: 'Save the Date', pullToReveal: 'Pull to Reveal', stdWeekday: 'Monday', stdMonth: 'February',
         stdDetail: 'Shadi at 9:00 PM · Newai, Rajasthan', seeYouOn: 'See you on Monday, 15 February 2027',
-        continueInvite: 'Continue to invitation'
+        continueInvite: 'Continue to invitation',
+        openMapsShort: 'Map'
       },
       hi: {
         invited: 'आप सादर आमंत्रित हैं', envDate: '15 फ़रवरी 2027', tapSeal: 'खोलने के लिए मोहर पर टैप करें',
@@ -1862,7 +2004,8 @@
         calendarDownloaded: 'कैलेंडर फ़ाइल डाउनलोड हुई', blessSaved: 'आशीर्वाद इस उपकरण पर सहेजा गया',
         saveTheDate: 'तारीख सुरक्षित करें', pullToReveal: 'खींचकर दिखाएँ', stdWeekday: 'सोमवार', stdMonth: 'फ़रवरी',
         stdDetail: 'रात 9:00 बजे शादी · नवई, राजस्थान', seeYouOn: 'सोमवार, 15 फ़रवरी 2027 को मिलते हैं',
-        continueInvite: 'निमंत्रण पर आगे बढ़ें'
+        continueInvite: 'निमंत्रण पर आगे बढ़ें',
+        openMapsShort: 'नक्शा'
       }
     };
 
@@ -1873,6 +2016,9 @@
     }
     function applyStaticI18n() {
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = L(el.getAttribute('data-i18n')); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', L(el.getAttribute('data-i18n-placeholder')));
+      });
     }
     function setLanguage(next) {
       lang = next === 'hi' ? 'hi' : 'en';
@@ -2814,6 +2960,10 @@
       return '';
     }
 
+    function openVenueMap() {
+      window.open(VENUE_MAP_URL, '_blank', 'noopener noreferrer');
+    }
+
     function showToast(message) {
       const toast = document.getElementById('toast');
       if (!toast) return;
@@ -3123,12 +3273,59 @@
       JourneyScrollEngine.rebind(side);
     }
 
+    function resetParchmentReveal() {
+      const widget = document.getElementById('parchment-widget');
+      const footer = document.getElementById('scroll-reveal-footer');
+      const handle = document.getElementById('parchment-pull-handle');
+      if (widget) {
+        widget.style.setProperty('--reveal', '0.12');
+        widget.classList.remove('is-revealed', 'is-dragging');
+        delete widget.dataset.done;
+      }
+      if (footer) footer.classList.remove('visible');
+      if (handle) handle.setAttribute('aria-valuenow', '12');
+      const screen = document.getElementById('scroll-reveal-screen');
+      if (screen) screen.classList.remove('reveal-complete');
+      if (widget && widget._resetFlowerMilestone) widget._resetFlowerMilestone();
+    }
+
+    function updateHomeButton() {
+      const btn = document.getElementById('home-btn');
+      const envelope = document.getElementById('envelope-screen');
+      const onLanding = envelope && !envelope.classList.contains('hidden');
+      if (btn) btn.classList.toggle('visible', !onLanding);
+    }
+
     function goHome() {
       const topBar = document.getElementById('top-bar');
-      if (!topBar || topBar.style.display !== 'flex') return;
-      const world = document.getElementById('journey-world');
-      const hero = world && world.querySelector('.slide[data-index="1"]');
-      if (hero) hero.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      const inJourney = topBar && topBar.style.display === 'flex';
+
+      if (inJourney) {
+        JourneyScrollEngine.stop();
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+        const scroller = document.getElementById('timeline-scroller');
+        if (scroller) scroller.scrollTop = 0;
+        topBar.style.display = 'none';
+        document.getElementById('progress-dots').style.display = 'none';
+        document.getElementById('journey-spine').classList.remove('visible');
+        document.getElementById('journey-quick-bar').classList.remove('visible');
+      }
+
+      document.getElementById('chooser-screen').classList.add('hidden');
+      document.getElementById('scroll-reveal-screen').classList.add('hidden');
+
+      const envelopeEl = document.getElementById('envelope');
+      if (envelopeEl) envelopeEl.classList.remove('open');
+
+      resetParchmentReveal();
+      setFlowerCelebration(false);
+
+      document.getElementById('envelope-screen').classList.remove('hidden');
+      updateHomeButton();
+      burstPetals(18, false);
     }
 
     function selectSide(side) {
@@ -3137,8 +3334,9 @@
       document.getElementById('top-bar').style.display = 'flex';
       document.getElementById('progress-dots').style.display = 'flex';
       document.getElementById('journey-spine').classList.add('visible');
-      document.getElementById('home-btn').classList.add('visible');
+      document.getElementById('journey-quick-bar').classList.add('visible');
       JourneyScrollEngine.start(side);
+      updateHomeButton();
       burstPetals(42, false);
     }
 
@@ -3149,31 +3347,64 @@
       burstPetals(24, false);
     }
 
+    function spawnRevealFlowers(count) {
+      if (reduceMotion) return;
+      const host = document.getElementById('scroll-reveal-screen');
+      if (!host) return;
+      const glyphs = ['🌸', '✿', '❀', '🏵'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'reveal-flower';
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        el.style.left = (4 + Math.random() * 92) + '%';
+        el.style.fontSize = (10 + Math.random() * 14) + 'px';
+        el.style.animationDuration = (2.2 + Math.random() * 2.8) + 's';
+        el.style.animationDelay = (Math.random() * 0.8) + 's';
+        host.appendChild(el);
+        setTimeout(() => el.remove(), 5500);
+      }
+    }
+
     // Parchment pull-to-reveal date
     (function initParchmentReveal() {
       const widget = document.getElementById('parchment-widget');
       const handle = document.getElementById('parchment-pull-handle');
       const footer = document.getElementById('scroll-reveal-footer');
+      const screen = document.getElementById('scroll-reveal-screen');
       const continueBtn = document.getElementById('std-continue');
       if (!widget || !handle) return;
 
-      const MAX_PULL = 140;
+      const MAX_PULL = 120;
       let reveal = 0.12;
       let dragging = false;
       let startY = 0;
       let startReveal = 0;
+      let lastFlowerMilestone = 0;
 
       function setReveal(v, animate) {
         reveal = Math.max(0.08, Math.min(1, v));
         widget.style.setProperty('--reveal', reveal.toFixed(3));
         handle.setAttribute('aria-valuenow', String(Math.round(reveal * 100)));
+        widget.classList.toggle('pulling', reveal > 0.22 && reveal < 0.92);
+
+        if (!reduceMotion && reveal - lastFlowerMilestone >= 0.18 && reveal < 0.88) {
+          burstPetals(14 + Math.round(reveal * 22), false);
+          spawnRevealFlowers(6 + Math.round(reveal * 8));
+          lastFlowerMilestone = reveal;
+        }
+
         if (reveal >= 0.92) {
           widget.classList.add('is-revealed');
+          widget.classList.remove('pulling');
           footer.classList.add('visible');
+          if (screen) screen.classList.add('reveal-complete');
           if (!widget.dataset.done) {
             widget.dataset.done = '1';
             setFlowerCelebration(true);
-            burstPetals(56, false);
+            burstPetals(85, false);
+            spawnRevealFlowers(28);
+            setTimeout(() => { burstPetals(55, true); spawnRevealFlowers(18); }, 350);
+            setTimeout(() => burstPetals(40, false), 800);
             lightHaptic();
           }
         }
@@ -3189,10 +3420,11 @@
 
       function onPointerDown(e) {
         if (widget.classList.contains('is-revealed')) return;
+        if (e.target.closest('button, a')) return;
         dragging = true;
         startY = e.clientY;
         startReveal = reveal;
-        handle.setPointerCapture(e.pointerId);
+        widget.setPointerCapture(e.pointerId);
         widget.classList.add('is-dragging');
       }
       function onPointerMove(e) {
@@ -3203,14 +3435,14 @@
       function onPointerUp(e) {
         if (!dragging) return;
         dragging = false;
-        try { handle.releasePointerCapture(e.pointerId); } catch (_) { /* noop */ }
+        try { widget.releasePointerCapture(e.pointerId); } catch (_) { /* noop */ }
         snapReveal();
       }
 
-      handle.addEventListener('pointerdown', onPointerDown);
-      handle.addEventListener('pointermove', onPointerMove);
-      handle.addEventListener('pointerup', onPointerUp);
-      handle.addEventListener('pointercancel', onPointerUp);
+      widget.addEventListener('pointerdown', onPointerDown);
+      widget.addEventListener('pointermove', onPointerMove);
+      widget.addEventListener('pointerup', onPointerUp);
+      widget.addEventListener('pointercancel', onPointerUp);
 
       widget.addEventListener('click', () => {
         if (reduceMotion && !widget.classList.contains('is-revealed')) setReveal(1, true);
@@ -3221,10 +3453,12 @@
           document.getElementById('scroll-reveal-screen').classList.add('hidden');
           document.getElementById('chooser-screen').classList.remove('hidden');
           setFlowerCelebration(false);
+          updateHomeButton();
           burstPetals(24, false);
         });
       }
 
+      widget._resetFlowerMilestone = () => { lastFlowerMilestone = 0; };
       setReveal(0.12, true);
     })();
 
@@ -3238,6 +3472,7 @@
         document.getElementById('envelope-screen').classList.add('hidden');
         document.getElementById('scroll-reveal-screen').classList.remove('hidden');
         setFlowerCelebration(true);
+        updateHomeButton();
         burstPetals(48, false);
       }, 1050);
     }
@@ -3448,6 +3683,7 @@
 
     document.getElementById('share-invite').addEventListener('click', shareInvite);
     document.getElementById('home-btn').addEventListener('click', goHome);
+    updateHomeButton();
 
     const musicBtn = document.getElementById('music-toggle');
     const muteLine = document.getElementById('mute-line');
