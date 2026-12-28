@@ -539,6 +539,7 @@
     /* ---- Hero ---- */
     .hero-mantra { font-family: var(--serif); color: var(--accent); font-weight: 600; letter-spacing: 0.08em; font-size: 0.95rem; }
     .hero-names { font-family: var(--script); font-size: clamp(2.6rem, 11.5vw, 4.1rem); line-height: 1.2; color: var(--cream); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
+    .hero-date { margin-top: 6px; margin-bottom: 2px; font-size: 0.95rem; letter-spacing: 0.06em; }
     .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 340px; margin: 16px auto 0; }
     .cd-cell { padding: 10px 4px; border: 1px solid rgba(227, 194, 122, 0.4); border-radius: 12px; background: rgba(20, 8, 14, 0.4); }
     .cd-num { font-family: var(--serif); font-size: 1.75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -992,7 +993,7 @@
     /* ================= Journey data ================= */
     const groomJourney = [
       { scene: 'bihar', icon: 'car', date: '13 Feb 2027 • Departure', date_hi: '13 फ़र॰ 2027 • प्रस्थान', title: 'Leaving from Bihar', title_hi: 'बिहार से रवानगी', desc: 'The wedding journey begins by car from home with family, blessings and festive excitement.', desc_hi: 'परिवार, आशीर्वाद और उत्साह के साथ घर से कार यात्रा की शुरुआत।' },
-      { scene: 'kashi', icon: 'ganga', date: 'Guided by Divine Blessings', date_hi: 'दिव्य आशीर्वाद से मार्गदर्शित', title: 'Blessings of Varanasi', title_hi: 'वाराणसी के आशीर्वाद', desc: 'The sacred grace of Kashi and Mother Ganga travels with us.', desc_hi: 'काशी और गंगा माँ की कृपा हमारे साथ।' },
+      { scene: 'kashi', icon: 'ganga', date: 'Guided by Divine Blessings of Baba Vishwanath', date_hi: 'बाबा विश्वनाथ के दिव्य आशीर्वाद से मार्गदर्शित', title: 'Blessings of Mahadev, Varanasi', title_hi: 'महादेव, वाराणसी के आशीर्वाद', desc: 'The sacred grace of Kashi and Mother Ganga travels with us.', desc_hi: 'काशी और गंगा माँ की कृपा हमारे साथ।' },
       { scene: 'ayodhya', icon: 'temple', date: 'Guided by Divine Blessings', date_hi: 'दिव्य आशीर्वाद से मार्गदर्शित', title: 'Blessings of Ayodhya', title_hi: 'अयोध्या के आशीर्वाद', desc: 'Prayers for love, harmony and lifelong togetherness.', desc_hi: 'प्रेम, सौहार्द और जीवन भर के साथ की प्रार्थना।' },
       { scene: 'jaipur', icon: 'palace', date: '13 Feb 2027 • En Route', date_hi: '13 फ़र॰ 2027 • मार्ग में', title: 'Passing Through Jaipur', title_hi: 'जयपुर से होकर', desc: 'Entering royal Rajasthan through the Pink City.', desc_hi: 'गुलाबी नगरी से राजस्थान में प्रवेश।' },
       { scene: 'newai', icon: 'toran', map: true, date: '13 Feb 2027 • Arrival', date_hi: '13 फ़र॰ 2027 • आगमन', title: 'Reaching Newai', title_hi: 'नवई पहुँचना', desc: 'Arriving at Newai for the joyous wedding festivities.', desc_hi: 'विवाह उत्सव के लिए नवई में आगमन।' }
@@ -1647,31 +1648,21 @@
       <button type="button" class="pill" data-action="gcal">${L('googleCal')}</button>`;
     const mapPill = () => `<a class="pill" href="${VENUE_MAP_URL}" target="_blank" rel="noopener noreferrer">${SVGs.pin}<span>${L('openMaps')}</span></a>`;
 
-    function heroMarkup(side) {
-      const swatches = [['#FAF7F2', 'swIvory'], ['#BFA26A', 'swGold'], ['#5A6B5C', 'swSage'], ['#6B2A2A', 'swMaroon']]
-        .map(([color, key]) => `<span class="swatch"><i style="background:${color}"></i>${L(key)}</span>`).join('');
+    function heroMarkup() {
       const cells = [['h-days', 'days'], ['h-hours', 'hours'], ['h-mins', 'minutes'], ['h-secs', 'seconds']]
         .map(([id, key]) => `<div class="cd-cell"><div class="cd-num" id="${id}">00</div><div class="cd-lbl">${L(key)}</div></div>`).join('');
       return `
         <div class="slide-content">
           <p class="hero-mantra">॥ श्री गणेशाय नमः • राधे राधे ॥</p>
           <h1 class="hero-names">${L('couple')}</h1>
-          <div>
-            <p class="s-date">${L(side === 'baarat' ? 'heroBaaratKicker' : 'heroFunctionsKicker')}</p>
-            <p class="s-desc">${L('heroDate')}</p>
-          </div>
+          <p class="s-desc hero-date">${L('heroDate')}</p>
           <div>
             <div class="countdown-grid">${cells}</div>
             <p class="celebrate-msg" id="celebrate-msg" hidden>${L('celebrate')}</p>
           </div>
-          <div class="s-pills">${calendarPills()}${mapPill()}</div>
           <button type="button" class="gramophone-btn" data-action="music" aria-pressed="false">
             ${SVGs.gramophone}<span class="g-label">${L('tapPlay')}</span>
           </button>
-          <div class="dress-panel">
-            <div class="dress-label">${L('dressCode')}</div>
-            <div class="swatch-row">${swatches}</div>
-          </div>
         </div>
         ${scrollCue('scrollBegin')}`;
     }
@@ -1751,7 +1742,7 @@
       if (slideObserver) slideObserver.disconnect();
 
       const fragment = document.createDocumentFragment();
-      fragment.appendChild(makeSlide('hero', heroMarkup(side)));
+      fragment.appendChild(makeSlide('hero', heroMarkup()));
       journeyFor(side).forEach(ev => fragment.appendChild(makeSlide(ev.scene, eventMarkup(ev))));
       fragment.appendChild(makeSlide('finale', finaleMarkup(side)));
       scroller.innerHTML = '';
